@@ -10,6 +10,19 @@
 
 #include "Containers/Array.h"
 #include "Containers/ArrayView.h"
+#include <iterator>
+
+//---------------------------------------------------------------------------------------
+
+#if TARRAY_RANGED_FOR_CHECKS
+// Since UE5.9 TArray's checked ranged-for iterator is complete enough that std::ranges picks the member
+// begin() over the free functions below, but it declares no value_type, so std::iter_value_t hard-errors.
+template <typename ElementType, typename SizeType, bool bReverse>
+struct std::indirectly_readable_traits<TCheckedPointerIterator<ElementType, SizeType, bReverse>>
+{
+	using value_type = std::remove_cv_t<ElementType>;
+};
+#endif
 
 //---------------------------------------------------------------------------------------
 
