@@ -5,6 +5,8 @@
 #include "Containers/Array.h"
 #include <ranges>
 
+#include "IGRanges/Impl/RangeClosure.h"
+
 #include "IGRanges/Impl/Prologue.inl"
 
 namespace IG::Ranges
@@ -43,7 +45,7 @@ struct ToArray_fn
  */
 [[nodiscard]] inline constexpr auto ToArray()
 {
-	return std::ranges::_Range_closure<_IGRP ToArray_fn>{};
+	return _IGRP RangeClosure<_IGRP ToArray_fn>{};
 }
 
 /**

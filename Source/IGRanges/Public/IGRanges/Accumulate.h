@@ -5,6 +5,8 @@
 #include <numeric>
 #include <ranges>
 
+#include "IGRanges/Impl/RangeClosure.h"
+
 #include "IGRanges/Impl/Prologue.inl"
 
 namespace IG::Ranges
@@ -41,7 +43,7 @@ struct Accumulate_fn
 template <typename T, typename FoldType>
 [[nodiscard]] constexpr auto Accumulate(T&& Seed, FoldType&& Fold)
 {
-	return std::ranges::_Range_closure<
+	return _IGRP RangeClosure<
 		_IGRP Accumulate_fn,
 		std::decay_t<T>,
 		std::decay_t<FoldType>> //

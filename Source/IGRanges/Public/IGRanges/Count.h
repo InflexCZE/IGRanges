@@ -5,6 +5,8 @@
 #include "HAL/Platform.h" // `int32`
 #include <ranges>
 
+#include "IGRanges/Impl/RangeClosure.h"
+
 #include "IGRanges/Impl/Prologue.inl"
 
 namespace IG::Ranges
@@ -30,7 +32,7 @@ struct Count_fn
  */
 [[nodiscard]] inline constexpr auto Count()
 {
-	return std::ranges::_Range_closure<_IGRP Count_fn>{};
+	return _IGRP RangeClosure<_IGRP Count_fn>{};
 }
 
 /**

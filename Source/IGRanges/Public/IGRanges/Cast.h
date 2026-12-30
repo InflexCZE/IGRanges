@@ -47,7 +47,7 @@ template <class T>
 template <class T>
 [[nodiscard]] constexpr auto CastChecked(ECastCheckedType::Type CheckType)
 {
-	return std::views::transform([](auto&& x) { return ::CastChecked<T>(x, CheckType); });
+	return std::views::transform([CheckType](auto&& x) { return ::CastChecked<T>(x, CheckType); });
 }
 
 } // namespace IG::Ranges

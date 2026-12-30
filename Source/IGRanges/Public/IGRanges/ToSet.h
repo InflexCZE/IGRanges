@@ -5,6 +5,8 @@
 #include "Containers/Set.h"
 #include <ranges>
 
+#include "IGRanges/Impl/RangeClosure.h"
+
 #include "IGRanges/Impl/Prologue.inl"
 
 namespace IG::Ranges
@@ -43,7 +45,7 @@ struct ToSet_fn
  */
 [[nodiscard]] inline constexpr auto ToSet()
 {
-	return std::ranges::_Range_closure<_IGRP ToSet_fn>{};
+	return _IGRP RangeClosure<_IGRP ToSet_fn>{};
 }
 
 /**

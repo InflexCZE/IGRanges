@@ -5,6 +5,8 @@
 #include "IGRanges/Impl/Common.h"
 #include <ranges>
 
+#include "IGRanges/Impl/RangeClosure.h"
+
 #include "IGRanges/Impl/Prologue.inl"
 
 namespace IG::Ranges
@@ -51,7 +53,7 @@ struct Sum_fn
  */
 [[nodiscard]] inline constexpr auto Sum()
 {
-	return std::ranges::_Range_closure<_IGRP Sum_fn>{};
+	return _IGRP RangeClosure<_IGRP Sum_fn>{};
 }
 
 /**

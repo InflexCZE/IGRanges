@@ -6,6 +6,8 @@
 #include "Templates/SharedPointer.h"
 #include <ranges>
 
+#include "IGRanges/Impl/RangeClosure.h"
+
 #include "IGRanges/Impl/Prologue.inl"
 
 namespace IG::Ranges
@@ -48,7 +50,7 @@ struct FirstOrDefault_fn
 template <class _Pr = _IGRP AlwaysTrue>
 [[nodiscard]] constexpr auto FirstOrDefault(_Pr&& _Pred = {})
 {
-	return std::ranges::_Range_closure<_IGRP FirstOrDefault_fn, std::decay_t<_Pr>>{std::forward<_Pr>(_Pred)};
+	return _IGRP RangeClosure<_IGRP FirstOrDefault_fn, std::decay_t<_Pr>>{std::forward<_Pr>(_Pred)};
 }
 
 } // namespace IG::Ranges

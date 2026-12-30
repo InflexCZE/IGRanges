@@ -6,6 +6,8 @@
 #include <algorithm>
 #include <ranges>
 
+#include "IGRanges/Impl/RangeClosure.h"
+
 #include "IGRanges/Impl/Prologue.inl"
 
 namespace IG::Ranges
@@ -43,7 +45,7 @@ struct Algo_fn
 template <EAlgoChoice _Choice, class _Pr>
 [[nodiscard]] constexpr auto ChooseAlgo(_Pr&& _Pred)
 {
-	return std::ranges::_Range_closure<Algo_fn<_Choice>, std::decay_t<_Pr>>{std::forward<_Pr>(_Pred)};
+	return _IGRP RangeClosure<Algo_fn<_Choice>, std::decay_t<_Pr>>{std::forward<_Pr>(_Pred)};
 }
 
 } // namespace Private
